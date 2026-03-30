@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+if [ "$#" -ne 1 ]; then
+    echo "Usage: ./graph_solution path/to/graph.csv"
+    exit 1
+fi
+
+mkdir -p bin
+javac -d bin src/Main.java
+java -cp bin Main "$1"
